@@ -1,0 +1,18 @@
+.navbar-wrapper a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #000;
+  text-decoration: none;
+}
+
+.navbar-wrapper a span {
+  font-weight: 600;
+  font-size: clamp(20px, 2vw, 32px);
+  color: rgb(248, 137, 18);
+}
+
+.navbar-wrapper .logo-image {
+  width: 100%;
+  max-width: 50px;
+}
