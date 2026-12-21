@@ -14,15 +14,32 @@ const Register = () => {
       <h1>Register</h1>
 
       <form>
-        <Input label={"Username"} placeholder={"Alex Morgan"} state={name} setState={setName} />
         <Input
-          label={"Email address"}
-          placeholder={"Alex@gmail.com"}
-          type={"email"}
+          label="Username"
+          placeholder="Alex Morgan"
+          name="Username"
+          autoComplete="Username"
+          state={name}
+          setState={setName}
+        />
+        <Input
+          label="Email address"
+          placeholder="Alex@gmail.com"
+          name="email"
+          autoComplete="email"
+          type="email"
           state={email}
           setState={setEmail}
         />
-        <Input label={"Password"} placeholder={"••••••••"} type={"password"} state={password} setState={setPassword} />
+        <Input
+          label="Password"
+          placeholder="••••••••"
+          name="password"
+          autoComplete="new-password"
+          type="password"
+          state={password}
+          setState={setPassword}
+        />
 
         <button type="submit" className="btn btn-primary">
           Register
