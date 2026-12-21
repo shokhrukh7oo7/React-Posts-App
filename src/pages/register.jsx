@@ -9,42 +9,44 @@ const Register = () => {
   const [password, setPassword] = useState("");
 
   return (
-    <div className="register-wrapper">
-      <img src={register} alt="img" />
-      <h1>Register</h1>
+    <div className="register-page">
+      <div className="register-wrapper">
+        <img src={register} alt="img" />
+        <h1>Register</h1>
 
-      <form>
-        <Input
-          label="Username"
-          placeholder="Alex Morgan"
-          name="Username"
-          autoComplete="Username"
-          state={name}
-          setState={setName}
-        />
-        <Input
-          label="Email address"
-          placeholder="Alex@gmail.com"
-          name="email"
-          autoComplete="email"
-          type="email"
-          state={email}
-          setState={setEmail}
-        />
-        <Input
-          label="Password"
-          placeholder="••••••••"
-          name="password"
-          autoComplete="new-password"
-          type="password"
-          state={password}
-          setState={setPassword}
-        />
+        <form>
+          <Input
+            label="Username"
+            placeholder="Alex Morgan"
+            name="Username"
+            autoComplete="Username"
+            state={name}
+            setState={setName}
+          />
+          <Input
+            label="Email address"
+            placeholder="Alex@gmail.com"
+            name="email"
+            autoComplete="email"
+            type="email"
+            state={email}
+            setState={setEmail}
+          />
+          <Input
+            label="Password"
+            placeholder="••••••••"
+            name="password"
+            autoComplete="new-password"
+            type="password"
+            state={password}
+            setState={setPassword}
+          />
 
-        <button type="submit" className="btn btn-primary">
-          Register
-        </button>
-      </form>
+          <button type="submit" className="btn btn-primary">
+            Register
+          </button>
+        </form>
+      </div>
     </div>
   );
 };
