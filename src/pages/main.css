@@ -34,6 +34,10 @@
   width: 100%;
 }
 
+.contact-wrapper .form-group {
+  gap: 5px;
+}
+
 .contact-wrapper form label {
   font-weight: 400;
   font-size: clamp(14px, 1vw, 16px);
