@@ -9,7 +9,7 @@ const Register = () => {
   const [password, setPassword] = useState("");
 
   return (
-    <div className="contact-wrapper">
+    <div className="register-wrapper">
       <img src={register} alt="img" />
       <h1>Register</h1>
 
