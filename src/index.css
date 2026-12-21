@@ -1,7 +1,15 @@
+:root {
+  --bg-primary: #f6f7f9;
+
+  --white-color: #ffffff;
+  --black-color: #000000;
+  --text-muted: #71717a;
+}
+
 body {
   margin: 0;
-  /* font-family: Georgia, 'Times New Roman', Times, serif; */
-  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  /* font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif; */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
