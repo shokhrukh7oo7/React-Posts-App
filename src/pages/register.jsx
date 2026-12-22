@@ -2,11 +2,21 @@ import "./main.css";
 import { Input } from "../ui";
 import { register } from "../constants";
 import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { registerUserStart } from "../slice/auth";
 
 const Register = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+
+  const dispatch = useDispatch();
+  const { isLoading } = useSelector((state) => state.auth);
+
+  const registerHandler = (e) => {
+    e.preventDefault();
+    dispatch(registerUserStart());
+  };
 
   return (
     <div className="register-page">
@@ -42,8 +52,8 @@ const Register = () => {
             setState={setPassword}
           />
 
-          <button type="submit" className="btn btn-primary">
-            Register
+          <button type="submit" className="btn btn-primary" disabled={isLoading} onClick={registerHandler}>
+            {isLoading ? "Loading..." : "Register"}
           </button>
         </form>
       </div>
