@@ -18,8 +18,6 @@ const Login = () => {
     dispatch(loginUserStart());
   };
 
-  console.log(isLoading);
-
   return (
     <div className="register-page">
       <div className="register-wrapper">
