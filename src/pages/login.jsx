@@ -1,30 +1,53 @@
-import { useSelector, useDispatch } from "react-redux";
-import { Input } from "../ui";
-import { loginUserStart } from "../slice/auth";
-
 import "./main.css";
-import { register } from "../constants";
-import { useState } from "react";
+import { Input } from "../ui";
+import { register as registerImg } from "../constants";
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { clearAuthError, loginUser } from "../slice/auth";
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [formError, setFormError] = useState("");
 
   const dispatch = useDispatch();
-  const { isLoading } = useSelector((state) => state.auth);
+  const navigate = useNavigate();
+  const { isLoading, error, session } = useSelector((state) => state.auth);
+
+  useEffect(() => {
+    return () => {
+      dispatch(clearAuthError());
+    };
+  }, [dispatch]);
+
+  useEffect(() => {
+    if (session) {
+      navigate("/", { replace: true });
+    }
+  }, [session, navigate]);
 
   const loginHandler = (e) => {
     e.preventDefault();
-    dispatch(loginUserStart());
+    setFormError("");
+
+    if (!email.trim() || !password) {
+      setFormError("Введите email и пароль.");
+      return;
+    }
+
+    dispatch(loginUser({ email, password }));
   };
 
   return (
     <div className="register-page">
       <div className="register-wrapper">
-        <img src={register} alt="img" />
+        <img src={registerImg} alt="Login" />
         <h1>Login</h1>
 
-        <form>
+        {(formError || error) && <p className="form-error">{formError || error}</p>}
+
+        <form onSubmit={loginHandler} noValidate>
           <Input
             label="Email address"
             placeholder="Alex@gmail.com"
@@ -38,13 +61,13 @@ const Login = () => {
             label="Password"
             placeholder="••••••••"
             name="password"
-            autoComplete="new-password"
+            autoComplete="current-password"
             type="password"
             state={password}
             setState={setPassword}
           />
 
-          <button type="submit" disabled={isLoading} className="btn btn-primary" onClick={loginHandler}>
+          <button type="submit" disabled={isLoading} className="btn btn-primary">
             {isLoading ? "Loading..." : "Login"}
           </button>
         </form>
