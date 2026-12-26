@@ -1,62 +1,25 @@
 import "./main.css";
 import { Input } from "../ui";
-import { register as registerImg } from "../constants";
-import { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
-import { clearAuthError, registerUser } from "../slice/auth";
+import { register } from "../constants";
+import { useState } from "react";
 
 const Register = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [formError, setFormError] = useState("");
-
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
-  const { isLoading, error, session, needsEmailConfirmation } = useSelector((state) => state.auth);
-
-  useEffect(() => {
-    return () => {
-      dispatch(clearAuthError());
-    };
-  }, [dispatch]);
-
-  useEffect(() => {
-    if (session) {
-      navigate("/", { replace: true });
-    }
-  }, [session, navigate]);
-
-  const registerHandler = (e) => {
-    e.preventDefault();
-    setFormError("");
-
-    if (!name.trim() || !email.trim() || password.length < 6) {
-      setFormError("Заполните имя, email и пароль (минимум 6 символов).");
-      return;
-    }
-
-    dispatch(registerUser({ name, email, password }));
-  };
 
   return (
     <div className="register-page">
       <div className="register-wrapper">
-        <img src={registerImg} alt="Register" />
+        <img src={register} alt="img" />
         <h1>Register</h1>
 
-        {(formError || error) && <p className="form-error">{formError || error}</p>}
-        {needsEmailConfirmation && (
-          <p className="form-info">Аккаунт создан. Проверьте почту и подтвердите email.</p>
-        )}
-
-        <form onSubmit={registerHandler} noValidate>
+        <form>
           <Input
             label="Username"
             placeholder="Alex Morgan"
-            name="username"
-            autoComplete="username"
+            name="Username"
+            autoComplete="Username"
             state={name}
             setState={setName}
           />
@@ -79,8 +42,8 @@ const Register = () => {
             setState={setPassword}
           />
 
-          <button type="submit" className="btn btn-primary" disabled={isLoading}>
-            {isLoading ? "Loading..." : "Register"}
+          <button type="submit" className="btn btn-primary">
+            Register
           </button>
         </form>
       </div>
