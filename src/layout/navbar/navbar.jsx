@@ -7,7 +7,7 @@ const Navbar = () => {
   const drawerRef = useRef(null);
 
   const closeDrawer = () => {
-    const dialog = drawerRef.current;
+    const dialog = drawerRef.current; 
     if (!dialog) return;
 
     if (typeof dialog.close === "function" && dialog.open) {
